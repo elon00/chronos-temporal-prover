@@ -1,12 +1,9 @@
+-- Grounded in chronos-temporal-prover (contracts/QmoosaLaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def chronos_temporal_proverUnitCostWei : Nat := 100000
+def chronos_temporal_proverMaxCap : Nat := 10000
+def chronos_temporal_proverDecimals : Nat := 18
+inductive ChronosTemporalProverErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
